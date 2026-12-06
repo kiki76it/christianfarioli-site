@@ -33,10 +33,10 @@
 /*.js
   Content-Type: application/javascript; charset=utf-8
 
-# Keep the production pages.dev hostname out of search results. HTML requests
+# Keep the production pages.dev hostnames out of search results. HTML requests
 # there are 301-redirected to christianfarioli.com by functions/_middleware.ts;
 # this covers the static files that _routes.json sends past the Function.
-https://christianfarioli-insights.pages.dev/*
+https://:project.pages.dev/*
   X-Robots-Tag: noindex
 
 # Standard security headers

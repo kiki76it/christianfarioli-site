@@ -18,18 +18,24 @@ interface Env {
   ADMIN_PASSWORD?: string;
 }
 
-const PAGES_DEV_HOST = 'christianfarioli-insights.pages.dev';
+// Production hostnames of the Pages projects built from this repo. Both serve
+// a full copy of the site; christianfarioli-main is a second project that is
+// also connected to this repository.
+const PAGES_DEV_HOSTS = new Set([
+  'christianfarioli-insights.pages.dev',
+  'christianfarioli-main.pages.dev',
+]);
 const CANONICAL_HOST = 'christianfarioli.com';
 
 export const onRequest: PagesFunction<Env> = async (context) => {
   const { request, env, next } = context;
   const url = new URL(request.url);
 
-  // The production *.pages.dev hostname serves the same site as the custom
-  // domain, and search engines had indexed it in place of christianfarioli.com.
-  // Permanently redirect it so ranking consolidates on the canonical domain.
-  // Preview hosts (<hash>.christianfarioli-insights.pages.dev) are untouched.
-  if (url.hostname === PAGES_DEV_HOST) {
+  // The production *.pages.dev hostnames serve the same site as the custom
+  // domain, and search engines had indexed one in place of christianfarioli.com.
+  // Permanently redirect them so ranking consolidates on the canonical domain.
+  // Preview hosts (<hash>.<project>.pages.dev) are untouched.
+  if (PAGES_DEV_HOSTS.has(url.hostname)) {
     url.protocol = 'https:';
     url.hostname = CANONICAL_HOST;
     url.port = '';
