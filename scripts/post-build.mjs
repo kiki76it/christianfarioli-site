@@ -3,7 +3,7 @@
 // Post-build: mirror the dist into dist/insights/ so the platform can be
 // served from a sub-path with all asset paths resolving correctly.
 
-import { cp, mkdir, readdir, rm } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve, sep } from 'node:path';
 
 const DIST = 'dist';
@@ -59,6 +59,56 @@ const MAIN_SITE = 'main-site';
 console.log(`[post-build] Overlaying ${MAIN_SITE}/ → ${DIST}/ (main site at root)`);
 await copyDir(MAIN_SITE, DIST);
 console.log('[post-build] Main site overlaid at root. christianfarioli.com/ now serves the main site.');
+
+// ---------------------------------------------------------------------------
+// Homepage "Latest Insights": replace the placeholder cards between the
+// LATEST_INSIGHTS markers with the newest published articles, using the data
+// Astro emitted at dist/home-latest.json (src/pages/home-latest.json.ts).
+// The data file is removed afterwards so it never ships.
+// ---------------------------------------------------------------------------
+{
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[c]);
+  const monthYear = (iso) => new Date(iso).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const cards = JSON.parse(await readFile(join(DIST, 'home-latest.json'), 'utf8'));
+  if (cards.length === 0) throw new Error('[post-build] home-latest.json has no articles for the homepage');
+  const html = cards.map((card, index) => `
+                <a href="${escapeHtml(card.href)}" class="insight-card fade-up stagger-${index + 1}">
+                    <div class="insight-card-image">
+                        <img loading="lazy" decoding="async" src="${escapeHtml(card.image)}" alt="${escapeHtml(card.imageAlt)}">
+                    </div>
+                    <div class="insight-card-content">
+                        <span class="insight-card-category">${escapeHtml(card.category)}</span>
+                        <h3>${escapeHtml(card.title)}</h3>
+                        <p>${escapeHtml(card.summary)}</p>
+                        <div class="insight-card-meta">
+                            <span>${Number(card.readingTime)} min read</span>${card.date ? `
+                            <span>•</span>
+                            <span>${escapeHtml(monthYear(card.date))}</span>` : ''}
+                        </div>
+                    </div>
+                </a>`).join('\n');
+  const homepage = join(DIST, 'index.html');
+  const source = await readFile(homepage, 'utf8');
+  const pattern = /<!-- LATEST_INSIGHTS:START[\s\S]*?<!-- LATEST_INSIGHTS:END -->/;
+  if (!pattern.test(source)) throw new Error('[post-build] LATEST_INSIGHTS markers missing from main-site/index.html');
+  await writeFile(homepage, source.replace(pattern, () => html.trimStart()));
+  for (const file of [join(DIST, 'home-latest.json'), join(DEST, 'home-latest.json')]) await rm(file, { force: true });
+  console.log(`[post-build] Homepage Latest Insights: ${cards.map((card) => card.href).join(', ')}`);
+}
+
+// Keep the static footers' copyright year current on every deploy.
+{
+  const year = String(new Date().getUTCFullYear());
+  const pages = (await readdir(MAIN_SITE, { recursive: true })).filter((name) => name.endsWith('.html'));
+  for (const page of pages) {
+    const file = join(DIST, page);
+    const source = await readFile(file, 'utf8');
+    const updated = source.replace(/© \d{4} Prof\. Christian Farioli/g, `© ${year} Prof. Christian Farioli`);
+    if (updated !== source) await writeFile(file, updated);
+  }
+}
 
 // The mirror is a deployment detail, not a second publishing surface. Keep
 // drafts only behind the existing /insights/admin authentication boundary,

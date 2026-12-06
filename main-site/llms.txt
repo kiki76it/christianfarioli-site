@@ -25,12 +25,12 @@ A keynote introduces a shared perspective and questions for discussion. A worksh
 - [About Christian and his work](https://christianfarioli.com/): Overview of keynote speaking, executive advisory and corporate training.
 - [Books and Publications](https://christianfarioli.com/#books): Pizza and A.I., The Pizza Guide to Digital Marketing, and Disciplina per la Vita, with the site's book links.
 - [Forbes México author profile](https://forbes.com.mx/author/prof-christian-farioli/): Christian's contributor biography and articles, in Spanish.
-- [Testimonials](https://christianfarioli.com/testimonials.html): Published testimonials with individual attribution.
-- [Past events](https://christianfarioli.com/past-events.html): Event photographs and speaking history already documented on the site.
-- [Clients](https://christianfarioli.com/clients.html): The site's client page.
+- [Testimonials](https://christianfarioli.com/testimonials): Published testimonials with individual attribution.
+- [Past events](https://christianfarioli.com/past-events): Event photographs and speaking history already documented on the site.
+- [Clients](https://christianfarioli.com/clients): The site's client page.
 
 ## Site resources
 
-- [Frequently asked questions](https://christianfarioli.com/faq.html): Further information about Christian's services and approach.
-- [Privacy policy](https://christianfarioli.com/privacy.html): The site's privacy information.
+- [Frequently asked questions](https://christianfarioli.com/faq): Further information about Christian's services and approach.
+- [Privacy policy](https://christianfarioli.com/privacy): The site's privacy information.
 - [XML sitemap](https://christianfarioli.com/sitemap.xml): Canonical public pages, Insights categories and articles available in the current site build.

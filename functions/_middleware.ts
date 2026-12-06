@@ -18,9 +18,24 @@ interface Env {
   ADMIN_PASSWORD?: string;
 }
 
+const PAGES_DEV_HOST = 'christianfarioli-insights.pages.dev';
+const CANONICAL_HOST = 'christianfarioli.com';
+
 export const onRequest: PagesFunction<Env> = async (context) => {
   const { request, env, next } = context;
   const url = new URL(request.url);
+
+  // The production *.pages.dev hostname serves the same site as the custom
+  // domain, and search engines had indexed it in place of christianfarioli.com.
+  // Permanently redirect it so ranking consolidates on the canonical domain.
+  // Preview hosts (<hash>.christianfarioli-insights.pages.dev) are untouched.
+  if (url.hostname === PAGES_DEV_HOST) {
+    url.protocol = 'https:';
+    url.hostname = CANONICAL_HOST;
+    url.port = '';
+    return Response.redirect(url.toString(), 301);
+  }
+
   const rawPath = url.pathname;
   const path = normalizeRequestPath(rawPath);
   if (path === null) {

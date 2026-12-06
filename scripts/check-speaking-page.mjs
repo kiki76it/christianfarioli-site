@@ -46,7 +46,10 @@ async function localFile(url) {
   const rel = relative(root, file);
   assert.ok(rel !== '..' && !rel.startsWith(`..${sep}`), `URL escapes build root: ${url}`);
   const info = await stat(file).catch(() => null);
-  const resolved = info?.isDirectory() ? resolve(file, 'index.html') : file;
+  let resolved = info?.isDirectory() ? resolve(file, 'index.html') : file;
+  // Cloudflare Pages serves /clients from clients.html (and redirects the .html
+  // form to it), so extensionless page links resolve to the .html file.
+  if (!info && !url.pathname.endsWith('/')) resolved = `${file}.html`;
   assert.ok((await stat(resolved).catch(() => null))?.isFile(), `Missing built target: ${url.pathname}`);
   return resolved;
 }

@@ -26,13 +26,13 @@ const main = paths.mainSite();
       <span class="nav-dropdown">
         <a href={paths.speaking()} class="nav-link">Speaking</a>
         <span class="nav-dropdown-menu">
-          <a href="/past-events.html">Past Events</a>
+          <a href="/past-events">Past Events</a>
         </span>
       </span>
       <a href={paths.home()} class="nav-link active" aria-current={Astro.url.pathname === paths.home() ? 'page' : 'location'}>Insights</a>
       <a href={`${main}#books`} class="nav-link">Books</a>
-      <a href="/testimonials.html" class="nav-link">Testimonials</a>
-      <a href="/clients.html" class="nav-link">Clients</a>
+      <a href="/testimonials" class="nav-link">Testimonials</a>
+      <a href="/clients" class="nav-link">Clients</a>
       <a href="https://future.christianfarioli.com" target="_blank" rel="noopener" class="nav-link">Future</a>
       <a href={ARTICLE_CONTACT.bookingUrl} target="_blank" rel="noopener" class="nav-cta">Work Together</a>
     </div>

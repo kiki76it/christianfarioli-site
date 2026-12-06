@@ -29,12 +29,12 @@ export const GET: APIRoute = async () => {
   urls.push({ loc: `${ORIGIN}/`, priority: '1.0', changefreq: 'weekly' });
   urls.push({ loc: `${ORIGIN}/ai-keynote-speaker-dubai/`, priority: '0.9', changefreq: 'monthly', lastmod: '2026-09-14' });
   urls.push({ loc: `${ORIGIN}/book-launch/`, priority: '0.8', changefreq: 'weekly', lastmod: '2026-10-11' });
-  urls.push({ loc: `${ORIGIN}/testimonials.html`, priority: '0.8', changefreq: 'monthly' });
-  urls.push({ loc: `${ORIGIN}/past-events.html`, priority: '0.7', changefreq: 'monthly' });
-  urls.push({ loc: `${ORIGIN}/clients.html`, priority: '0.7', changefreq: 'monthly' });
-  urls.push({ loc: `${ORIGIN}/faq.html`, priority: '0.6', changefreq: 'monthly' });
+  urls.push({ loc: `${ORIGIN}/testimonials`, priority: '0.8', changefreq: 'monthly' });
+  urls.push({ loc: `${ORIGIN}/past-events`, priority: '0.7', changefreq: 'monthly' });
+  urls.push({ loc: `${ORIGIN}/clients`, priority: '0.7', changefreq: 'monthly' });
+  urls.push({ loc: `${ORIGIN}/faq`, priority: '0.6', changefreq: 'monthly' });
   urls.push({ loc: `${ORIGIN}/profcf-plugin`, priority: '0.3', changefreq: 'yearly', lastmod: '2026-11-02' });
-  urls.push({ loc: `${ORIGIN}/privacy.html`, priority: '0.3', changefreq: 'yearly' });
+  urls.push({ loc: `${ORIGIN}/privacy`, priority: '0.3', changefreq: 'yearly' });
   urls.push({ loc: absolute(paths.editorialPolicy(), ORIGIN), priority: '0.4', changefreq: 'yearly' });
 
   // --- Insights hub + categories ---
