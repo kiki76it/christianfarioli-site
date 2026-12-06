@@ -2750,6 +2750,7 @@
       /* 5) card lifts */
       .speaking-card,.insight-card{transition:transform .35s cubic-bezier(0.22,1,0.36,1),box-shadow .35s ease}
       .speaking-card:hover,.insight-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(0,0,0,.12)}
+      .speaking-card[id]{scroll-margin-top:110px}
       /* 5b) touch feedback (mobile) */
       @media (hover:none){
         .speaking-card:active,.insight-card:active{transform:translateY(-4px) scale(.99);box-shadow:0 14px 30px rgba(0,0,0,.14);transition-duration:.15s}
@@ -2773,7 +2774,7 @@
     <!-- Navigation -->
     <nav class="nav nav-light" id="mainNav">
         <div class="container nav-inner">
-            <a href="#" class="nav-logo">
+            <a href="/" class="nav-logo">
                 <picture><source type="image/webp" srcset="./imgs/logo-black-2x.webp"><img width="130" height="57" src="./imgs/logo-black-2x.png" alt="Prof. Christian Farioli" class="logo-scrolled" style="height: 52px;"></picture>
                 <picture><source type="image/webp" srcset="./imgs/logo-white-2x.webp"><img width="130" height="57" src="./imgs/logo-white-2x.png" alt="Prof. Christian Farioli" class="logo-top" style="height: 52px;"></picture>
             </a>
@@ -2783,13 +2784,13 @@
                 <span class="nav-dropdown">
                     <a href="/ai-keynote-speaker-dubai/" class="nav-link">Speaking</a>
                     <span class="nav-dropdown-menu">
-                        <a href="/past-events.html">Past Events</a>
+                        <a href="/past-events">Past Events</a>
                     </span>
                 </span>
                 <a href="/insights/" class="nav-link">Insights</a>
                 <a href="#books" class="nav-link">Books</a>
-                <a href="/testimonials.html" class="nav-link">Testimonials</a>
-                <a href="/clients.html" class="nav-link">Clients</a>
+                <a href="/testimonials" class="nav-link">Testimonials</a>
+                <a href="/clients" class="nav-link">Clients</a>
                 <a href="https://future.christianfarioli.com" target="_blank" rel="noopener" class="nav-link">Future</a>
                 <a href="https://calendly.com/chrisfarioli/30min" target="_blank" rel="noopener" class="nav-cta">Work Together</a>
             </div>
@@ -2822,7 +2823,7 @@
                 <a href="/insights/" class="btn btn-outline-light">Explore Insights</a>
             </div>
             <div class="hero-credibility">
-            <a href="/testimonials.html#google-reviews" class="google-badge blur-in stagger-3" aria-label="Read reviews: 4.9 out of 5 on Google from 165 reviews">
+            <a href="/testimonials#google-reviews" class="google-badge blur-in stagger-3" aria-label="Read reviews: 4.9 out of 5 on Google from 165 reviews">
                 <img class="google-badge-logo" src="./imgs/clients/mq/client-13.png" width="277" height="91" alt="Google">
                 <span class="google-badge-stars" aria-hidden="true">★★★★★</span>
                 <span class="google-badge-text"><strong>4.9/5</strong> on Google · 165 reviews</span>
@@ -2902,7 +2903,7 @@
                 </div>
             </div>
             
-            <a href="/clients.html" class="trusted-link">See all clients &rarr;</a>
+            <a href="/clients" class="trusted-link">See all clients &rarr;</a>
         </div>
     </section>
 
@@ -3082,21 +3083,7 @@
                 </div>
 
                 <div class="speaking-cards">
-                    <div class="speaking-card fade-up stagger-1">
-                        <div class="speaking-card-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                                <path d="M2 17l10 5 10-5"/>
-                                <path d="M2 12l10 5 10-5"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h4>Keynote Speaking</h4>
-                            <p>TEDx, Davos, corporate events, and global conferences</p>
-                        </div>
-                    </div>
-
-                    <div class="speaking-card fade-up stagger-2">
+                    <div class="speaking-card fade-up stagger-1" id="executive-advisory">
                         <div class="speaking-card-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
@@ -3111,7 +3098,7 @@
                         </div>
                     </div>
 
-                    <div class="speaking-card fade-up stagger-3">
+                    <div class="speaking-card fade-up stagger-2" id="corporate-training">
                         <div class="speaking-card-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
@@ -3121,6 +3108,18 @@
                         <div>
                             <h4>Corporate Training</h4>
                             <p>AI literacy programs for enterprise leadership teams</p>
+                        </div>
+                    </div>
+
+                    <div class="speaking-card fade-up stagger-3" id="strategy-consulting">
+                        <div class="speaking-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Strategy Consulting</h4>
+                            <p>AI strategy and transformation roadmaps that create real value</p>
                         </div>
                     </div>
                 </div>
@@ -3134,17 +3133,17 @@
                     <div><strong>4</strong><span>Continents</span></div>
                 </div>
                 <div class="events-preview-grid">
-                    <a href="/past-events.html" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-cdo-bloomberg-speaker.webp"><img width="1024" height="682" src="./imgs/events/event-christian-farioli-cdo-bloomberg-speaker.jpg" alt="CDO Bloomberg Speaker" loading="lazy"></picture><span class="events-preview-caption">CDO Bloomberg Speaker</span></a>
-                    <a href="/past-events.html" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-nasa-conference.webp"><img width="1024" height="696" src="./imgs/events/event-christian-farioli-nasa-conference.jpg" alt="NASA Conference" loading="lazy"></picture><span class="events-preview-caption">NASA Conference</span></a>
-                    <a href="/past-events.html" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-burj-al-arab-digital-marketing.webp"><img width="1024" height="682" src="./imgs/events/event-burj-al-arab-digital-marketing.jpg" alt="Burj Al Arab Digital Marketing" loading="lazy"></picture><span class="events-preview-caption">Burj Al Arab Digital Marketing</span></a>
-                    <a href="/past-events.html" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-brand-summit-bahrain.webp"><img width="960" height="609" src="./imgs/events/event-brand-summit-bahrain.jpg" alt="Brand Summit Bahrain" loading="lazy"></picture><span class="events-preview-caption">Brand Summit Bahrain</span></a>
-                    <a href="/past-events.html" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-abu-dhabi-training.webp"><img width="1024" height="768" src="./imgs/events/event-christian-farioli-abu-dhabi-training.jpg" alt="Abu Dhabi Training" loading="lazy"></picture><span class="events-preview-caption">Abu Dhabi Training</span></a>
-                    <a href="/past-events.html" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-build-digital-brands-conference.webp"><img width="1024" height="768" src="./imgs/events/event-christian-farioli-build-digital-brands-conference.jpg" alt="Build Digital Brands Conference" loading="lazy"></picture><span class="events-preview-caption">Build Digital Brands Conference</span></a>
-                    <a href="/past-events.html" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-speaker-at-google.webp"><img width="1024" height="768" src="./imgs/events/event-christian-farioli-speaker-at-google.jpg" alt="Speaker at Google" loading="lazy"></picture><span class="events-preview-caption">Speaker at Google</span></a>
-                    <a href="/past-events.html" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-conference-speaker.webp"><img width="1024" height="768" src="./imgs/events/event-christian-farioli-conference-speaker.jpg" alt="Conference Speaker" loading="lazy"></picture><span class="events-preview-caption">Conference Speaker</span></a>
+                    <a href="/past-events" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-cdo-bloomberg-speaker.webp"><img width="1024" height="682" src="./imgs/events/event-christian-farioli-cdo-bloomberg-speaker.jpg" alt="CDO Bloomberg Speaker" loading="lazy"></picture><span class="events-preview-caption">CDO Bloomberg Speaker</span></a>
+                    <a href="/past-events" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-nasa-conference.webp"><img width="1024" height="696" src="./imgs/events/event-christian-farioli-nasa-conference.jpg" alt="NASA Conference" loading="lazy"></picture><span class="events-preview-caption">NASA Conference</span></a>
+                    <a href="/past-events" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-burj-al-arab-digital-marketing.webp"><img width="1024" height="682" src="./imgs/events/event-burj-al-arab-digital-marketing.jpg" alt="Burj Al Arab Digital Marketing" loading="lazy"></picture><span class="events-preview-caption">Burj Al Arab Digital Marketing</span></a>
+                    <a href="/past-events" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-brand-summit-bahrain.webp"><img width="960" height="609" src="./imgs/events/event-brand-summit-bahrain.jpg" alt="Brand Summit Bahrain" loading="lazy"></picture><span class="events-preview-caption">Brand Summit Bahrain</span></a>
+                    <a href="/past-events" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-abu-dhabi-training.webp"><img width="1024" height="768" src="./imgs/events/event-christian-farioli-abu-dhabi-training.jpg" alt="Abu Dhabi Training" loading="lazy"></picture><span class="events-preview-caption">Abu Dhabi Training</span></a>
+                    <a href="/past-events" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-build-digital-brands-conference.webp"><img width="1024" height="768" src="./imgs/events/event-christian-farioli-build-digital-brands-conference.jpg" alt="Build Digital Brands Conference" loading="lazy"></picture><span class="events-preview-caption">Build Digital Brands Conference</span></a>
+                    <a href="/past-events" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-speaker-at-google.webp"><img width="1024" height="768" src="./imgs/events/event-christian-farioli-speaker-at-google.jpg" alt="Speaker at Google" loading="lazy"></picture><span class="events-preview-caption">Speaker at Google</span></a>
+                    <a href="/past-events" class="events-preview-item"><picture><source type="image/webp" srcset="./imgs/events/event-christian-farioli-conference-speaker.webp"><img width="1024" height="768" src="./imgs/events/event-christian-farioli-conference-speaker.jpg" alt="Conference Speaker" loading="lazy"></picture><span class="events-preview-caption">Conference Speaker</span></a>
                 </div>
                 <div class="events-preview-more">
-                    <a href="/past-events.html" class="btn btn-secondary">View All Past Events</a>
+                    <a href="/past-events" class="btn btn-secondary">View All Past Events</a>
                 </div>
             </div>
             <div class="speaking-cta fade-up">
@@ -3255,6 +3254,7 @@
             </div>
 
             <div class="insights-grid">
+                <!-- LATEST_INSIGHTS:START — replaced at build time by scripts/post-build.mjs with the three newest published Insights articles. The cards below are only a local-preview placeholder. -->
                 <a href="/insights/" class="insight-card fade-up stagger-1">
                     <div class="insight-card-image">
                         <img loading="lazy" decoding="async" width="4476" height="2984" src="./imgs/speak-in-cairo-20260909.jpg" alt="Prof. Christian Farioli leading an interactive workshop in Cairo, with the pyramids in the background" style="object-position: 50% 0%;">
@@ -3302,6 +3302,7 @@
                         </div>
                     </div>
                 </a>
+                <!-- LATEST_INSIGHTS:END -->
             </div>
 
             <div class="insights-cta fade-up">
@@ -3408,7 +3409,7 @@
 
             <!-- View All Testimonials Link -->
             <div class="testimonials-footer fade-up">
-                <a href="./testimonials.html" class="view-all-link">
+                <a href="/testimonials" class="view-all-link">
                     View All Testimonials
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -3486,7 +3487,7 @@
                 </div>
             </div>
             <div class="home-faq-more">
-                <a href="/faq.html">See all frequently asked questions →</a>
+                <a href="/faq">See all frequently asked questions →</a>
             </div>
         </div>
     </section>
@@ -3499,17 +3500,17 @@
                     <picture><source type="image/webp" srcset="./imgs/logo-white-2x.webp"><img loading="lazy" width="130" height="57" src="./imgs/logo-white-2x.png" alt="Prof. Christian Farioli" style="height: 56px; margin-bottom: 16px;"></picture>
                     <p>Helping leaders navigate artificial intelligence with clarity, strategic thinking, and human-centered wisdom.</p>
                     <div class="footer-social">
-                        <a href="#" aria-label="LinkedIn">
+                        <a href="https://www.linkedin.com/in/christianfarioli" aria-label="LinkedIn" target="_blank" rel="noopener">
                             <svg viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
                             </svg>
                         </a>
-                        <a href="#" aria-label="Twitter">
+                        <a href="https://x.com/ChrisFarioli" aria-label="X (Twitter)" target="_blank" rel="noopener">
                             <svg viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                             </svg>
                         </a>
-                        <a href="#" aria-label="YouTube">
+                        <a href="https://www.youtube.com/c/ChristianFarioli" aria-label="YouTube" target="_blank" rel="noopener">
                             <svg viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                             </svg>
@@ -3531,9 +3532,9 @@
                     <h4>Services</h4>
                     <ul>
                         <li><a href="/ai-keynote-speaker-dubai/">Keynote Speaking</a></li>
-                        <li><a href="#">Executive Advisory</a></li>
-                        <li><a href="#">Corporate Training</a></li>
-                        <li><a href="#">Strategy Consulting</a></li>
+                        <li><a href="/#executive-advisory">Executive Advisory</a></li>
+                        <li><a href="/#corporate-training">Corporate Training</a></li>
+                        <li><a href="/#strategy-consulting">Strategy Consulting</a></li>
                     </ul>
                 </div>
 
@@ -3549,11 +3550,10 @@
 
             <div class="footer-contact" style="text-align:center;padding:18px 0;border-top:1px solid rgba(255,255,255,.12);font-size:.95rem;color:rgba(255,255,255,.75)"><strong>Phone number &amp; WhatsApp</strong> <a href="https://wa.me/971509596182" style="color:#fff;text-decoration:underline">+971 50 9596 182</a></div>
             <div class="footer-bottom">
-                <p class="footer-copyright">© 2025 Prof. Christian Farioli. All rights reserved.</p>
+                <p class="footer-copyright">© 2026 Prof. Christian Farioli. All rights reserved.</p>
                 <div class="footer-legal">
-                    <a href="/faq.html">FAQ</a>
-                    <a href="/privacy.html">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
+                    <a href="/faq">FAQ</a>
+                    <a href="/privacy">Privacy Policy</a>
                 </div>
             </div>
         </div>
